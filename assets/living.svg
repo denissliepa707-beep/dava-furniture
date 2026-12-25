@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-label="Меблі для вітальні з дерев’яними фасадами">
+<defs>
+ <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#d9cbb2"/><stop offset=".55" stop-color="#b7a78c"/><stop offset="1" stop-color="#97866d"/></linearGradient>
+ <linearGradient id="wood" x2="1" y2=".2"><stop stop-color="#65462e"/><stop offset=".4" stop-color="#a17850"/><stop offset="1" stop-color="#715033"/></linearGradient>
+ <linearGradient id="floor" x2=".3" y2="1"><stop stop-color="#b5a188"/><stop offset="1" stop-color="#79674e"/></linearGradient>
+ <linearGradient id="fabric" x2=".7" y2="1"><stop stop-color="#d6c7ac"/><stop offset=".6" stop-color="#b4a387"/><stop offset="1" stop-color="#8d7b61"/></linearGradient>
+ <pattern id="slats" width="14" height="100" patternUnits="userSpaceOnUse"><rect width="14" height="100" fill="url(#wood)"/><path d="M1 0V100" stroke="#49321f" stroke-width="3"/><path d="M5 0V100" stroke="#d0a16d" opacity=".5"/></pattern>
+ <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+ <filter id="blur"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1000" height="720" fill="url(#wall)"/>
+<path d="M0 0H1000L880 75 150 90Z" fill="#c7b99f"/>
+<path d="M0 0L150 90V486L0 620Z" fill="#bbaa8f"/>
+<path d="M0 620L150 480 1000 480V720H0Z" fill="url(#floor)"/>
+<g stroke="#6e5c43" opacity=".3" fill="none"><path d="M160 485L0 720M320 485L245 720M480 485L480 720M640 485L730 720M800 485L990 720"/><path d="M0 630L1000 612M60 550L1000 541"/></g>
+<!-- feature wall -->
+<path d="M177 101L434 94V471L177 486Z" fill="url(#slats)"/>
+<path d="M438 94L899 82V458L438 471Z" fill="#c6b99e"/>
+<path d="M470 145L837 135V349L470 363Z" fill="#574b38" opacity=".5" filter="url(#blur)"/>
+<path d="M476 144L832 136V344L476 354Z" fill="#252822"/>
+<path d="M483 151L825 143V337L483 347Z" fill="#33372e"/>
+<path d="M485 153L824 145 483 325Z" fill="#555749" opacity=".3"/>
+<!-- floating console -->
+<path d="M204 406L866 386 908 400 242 424Z" fill="#b48a5c"/>
+<path d="M242 424L908 400V464L242 493Z" fill="url(#slats)"/>
+<path d="M204 406L242 424V493L204 473Z" fill="#6b4d32"/>
+<path d="M246 498L900 469" stroke="#f0c581" stroke-width="5" opacity=".7"/>
+<path d="M246 504L900 475" stroke="#f0c581" stroke-width="10" opacity=".3" filter="url(#blur)"/>
+<!-- objects -->
+<path d="M259 405Q249 388 258 372L266 360V347H282V360L291 372Q300 391 289 403Z" fill="#c2af8d"/>
+<ellipse cx="274" cy="348" rx="8" ry="3" fill="#74664e"/>
+<g stroke="#636849" stroke-width="3" fill="none"><path d="M274 348Q266 317 244 300M274 348Q281 314 299 291M274 348Q297 330 311 321"/></g>
+<g fill="#737951"><ellipse cx="245" cy="302" rx="6" ry="15" transform="rotate(-40 245 302)"/><ellipse cx="298" cy="294" rx="6" ry="15" transform="rotate(35 298 294)"/><ellipse cx="307" cy="322" rx="6" ry="14" transform="rotate(55 307 322)"/></g>
+<path d="M775 388L829 384 841 389 784 395Z" fill="#e1cba3"/><path d="M784 395L841 389V395L784 401Z" fill="#8d7653"/>
+<!-- foreground sofa -->
+<path d="M0 542L211 485 469 544 449 680 0 720Z" fill="#443925" opacity=".4" filter="url(#blur)"/>
+<path d="M0 519L200 473 402 516 393 584 0 666Z" fill="url(#fabric)"/>
+<path d="M0 534L185 490 196 546 0 600Z" fill="#c5b496"/>
+<path d="M0 598L203 541 403 552 428 606 0 705Z" fill="url(#fabric)"/>
+<path d="M0 655L414 587 429 605 427 645 0 720Z" fill="#9b896d"/>
+<path d="M194 542L397 552 410 574 209 581Z" fill="#c5b496"/>
+<path d="M393 541Q419 533 434 550L447 616 418 637 405 571Z" fill="url(#fabric)"/>
+<path d="M0 575L65 530 120 562 67 606Z" fill="#76644d"/>
+<!-- table -->
+<ellipse cx="663" cy="654" rx="170" ry="34" fill="#4d3926" opacity=".4" filter="url(#blur)"/>
+<path d="M575 589L596 591 606 655 586 660Z M731 579L752 581 758 638 739 642Z" fill="#63472e"/>
+<ellipse cx="659" cy="581" rx="128" ry="38" fill="#65472f"/>
+<ellipse cx="659" cy="573" rx="128" ry="36" fill="url(#wood)"/>
+<ellipse cx="666" cy="567" rx="34" ry="9" fill="#665039"/>
+<path d="M633 564Q665 582 699 564Z" fill="#ad9772"/>
+<rect width="1000" height="720" filter="url(#noise)" opacity=".07" style="mix-blend-mode:multiply"/>
+</svg>
