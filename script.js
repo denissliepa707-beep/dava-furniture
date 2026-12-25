@@ -7,16 +7,10 @@
   const dialog = document.querySelector('#order-dialog');
   const form = document.querySelector('#order-form');
   const status = document.querySelector('#form-status');
-  const copy = document.querySelector('.copy-message');
-  const manualCopy = document.querySelector('.manual-copy');
-  const options = document.querySelector('.messenger-options');
-  const whatsappLink = document.querySelector('.whatsapp-link');
-  const viberLink = document.querySelector('.viber-link');
+  const whatsappLink = document.querySelector('.whatsapp-fallback');
   const phone = document.querySelector('.phone').getAttribute('href').replace('tel:', '');
   const whatsappNumber = phone.replace(/\D/g, '');
-  const viberUrl = 'viber://chat?number=' + encodeURIComponent(phone);
   document.querySelector('.whatsapp-contact').href = 'https://wa.me/' + whatsappNumber;
-  document.querySelector('.viber-contact').href = viberUrl;
   let lastTrigger = null;
   let message = '';
   let closeTimer = null;
@@ -59,12 +53,8 @@
 
   function resetMessageActions() {
     status.textContent = '';
-    copy.hidden = true;
-    manualCopy.hidden = true;
-    manualCopy.value = '';
-    options.hidden = true;
+    whatsappLink.hidden = true;
     whatsappLink.removeAttribute('href');
-    viberLink.removeAttribute('href');
     message = '';
   }
 
@@ -112,23 +102,8 @@
     }
     message = `Вітаю, DAVA! Хочу замовити меблі.\nІм’я: ${name}\nТип: ${data.get('type') || 'Потрібно уточнити'}\nДеталі: ${String(data.get('details') || '').trim() || 'Обговоримо в повідомленні'}`;
     whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-    viberLink.href = viberUrl;
-    options.hidden = false;
-    copy.hidden = false;
-    status.textContent = 'Оберіть месенджер. Viber відкриє чат без тексту повідомлення.';
-    options.querySelector('a').focus();
-  });
-  copy.addEventListener('click', async () => {
-    try {
-      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
-      await navigator.clipboard.writeText(message);
-      status.textContent = 'Текст скопійовано.';
-    } catch {
-      manualCopy.value = message;
-      manualCopy.hidden = false;
-      status.textContent = 'Виділіть і скопіюйте текст нижче.';
-      manualCopy.focus();
-      manualCopy.select();
-    }
+    whatsappLink.hidden = false;
+    status.textContent = 'Відкриваємо WhatsApp із підготовленим повідомленням.';
+    window.location.assign(whatsappLink.href);
   });
 })();

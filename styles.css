@@ -440,34 +440,7 @@ input, select, textarea {
   color: var(--ink);
 }
 textarea { resize: vertical; }
-.form-note:empty, .copy-message[hidden] { display: none; }
-.copy-message {
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--ink);
-}
-.manual-copy { font-size: 14px; }
-.messenger-options[hidden], .manual-copy[hidden] { display: none; }
-.messenger-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.messenger-choice {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 46px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--white);
-  color: var(--ink);
-  font-weight: 700;
-  transition: background .2s var(--ease), border-color .2s var(--ease);
-}
-.messenger-choice:hover { background: var(--surface); border-color: var(--accent); }
+.form-note:empty, .whatsapp-fallback[hidden] { display: none; }
 .cards:focus-visible { outline: 3px solid #956829; outline-offset: 4px; }
 .faq-grid > *, .contact-grid > *, .review-next > * { min-width: 0; }
 .addresses, .review-quote, .image-caption { overflow-wrap: anywhere; }
