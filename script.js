@@ -7,10 +7,9 @@
   const dialog = document.querySelector('#order-dialog');
   const form = document.querySelector('#order-form');
   const status = document.querySelector('#form-status');
-  const whatsappLink = document.querySelector('.whatsapp-fallback');
+  const telegramLink = document.querySelector('.telegram-fallback');
   const phone = document.querySelector('.phone').getAttribute('href').replace('tel:', '');
-  const whatsappNumber = phone.replace(/\D/g, '');
-  document.querySelector('.whatsapp-contact').href = 'https://wa.me/' + whatsappNumber;
+  document.querySelector('.telegram-contact').href = 'https://t.me/' + phone;
   let lastTrigger = null;
   let message = '';
   let closeTimer = null;
@@ -53,8 +52,8 @@
 
   function resetMessageActions() {
     status.textContent = '';
-    whatsappLink.hidden = true;
-    whatsappLink.removeAttribute('href');
+    telegramLink.hidden = true;
+    telegramLink.removeAttribute('href');
     message = '';
   }
 
@@ -101,9 +100,9 @@
       return;
     }
     message = `Вітаю, DAVA! Хочу замовити меблі.\nІм’я: ${name}\nТип: ${data.get('type') || 'Потрібно уточнити'}\nДеталі: ${String(data.get('details') || '').trim() || 'Обговоримо в повідомленні'}`;
-    whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-    whatsappLink.hidden = false;
-    status.textContent = 'Відкриваємо WhatsApp із підготовленим повідомленням.';
-    window.location.assign(whatsappLink.href);
+    telegramLink.href = `https://t.me/${phone}?text=${encodeURIComponent(message)}`;
+    telegramLink.hidden = false;
+    status.textContent = 'Відкриваємо Telegram із підготовленим повідомленням.';
+    window.location.assign(telegramLink.href);
   });
 })();

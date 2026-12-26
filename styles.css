@@ -440,7 +440,7 @@ input, select, textarea {
   color: var(--ink);
 }
 textarea { resize: vertical; }
-.form-note:empty, .whatsapp-fallback[hidden] { display: none; }
+.form-note:empty, .telegram-fallback[hidden] { display: none; }
 .cards:focus-visible { outline: 3px solid #956829; outline-offset: 4px; }
 .faq-grid > *, .contact-grid > *, .review-next > * { min-width: 0; }
 .addresses, .review-quote, .image-caption { overflow-wrap: anywhere; }
